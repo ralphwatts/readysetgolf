@@ -1,0 +1,15 @@
+# Ready Set Golf
+
+> Ready Set Golf provides premium indoor and outdoor portable golf simulator rentals delivered and set up for homes, parties, and corporate events across Palm Beach County and South Florida.
+
+## Home
+- [Home](https://readyset-golf.com/): Overview of portable golf simulator rentals in Palm Beach County and South Florida.
+
+## How it works
+- [How it works](https://readyset-golf.com/#how): Delivery, setup, play, and pack-up for a portable golf simulator rental.
+
+## Events
+- [Events](https://readyset-golf.com/#events): At-home practice, parties and gatherings, and corporate events.
+
+## FAQ
+- [FAQ](https://readyset-golf.com/#faq): Booking, service area, space, indoor vs. outdoor play, experience, and rental rates.

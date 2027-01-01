@@ -125,7 +125,13 @@ export default function App() {
       >
         <div className="wrap flex items-center justify-between h-full">
           <a href="#home" onClick={() => setOpen(false)}>
-            <img className="logo" src="/logo.webp" alt="Ready Set Golf home" />
+            <img
+              className="logo"
+              src="/logo.webp"
+              alt="Ready Set Golf home"
+              width={900}
+              height={300}
+            />
           </a>
           <nav className={open ? "open" : ""} id="navigation">
             {links.map(([id, label]) => (
@@ -155,6 +161,13 @@ export default function App() {
       </header>
       <main onClick={() => setOpen(false)}>
         <section id="home" className="hero">
+          <img
+            className="hero-photo"
+            src="/backyard.webp"
+            alt="Guests watching a portable golf simulator set up in a backyard at dusk"
+            width={1536}
+            height={864}
+          />
           <div className="wrap">
             <div className="eyebrow flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
               <span className="flex items-center gap-3">
@@ -163,17 +176,16 @@ export default function App() {
               </span>
               <span className="flex items-center gap-2 text-white sm:border-l sm:border-white/30 sm:pl-5">
                 <MapPin size={17} color="var(--lime)" aria-hidden="true" />
-                Serving South Florida
+                Palm Beach County and South Florida
               </span>
             </div>
-            <h1>
-              Your Place.
-              <br />
-              <em>Your Tee Time.</em>
-            </h1>
+            <h1>Portable Golf Simulator Rentals in Palm Beach County</h1>
+            <p className="slogan">
+              Your Place. <em>Your Tee Time.</em>
+            </p>
             <p>
               Premium portable golf simulator rentals delivered and set up at your home, party, or
-              corporate event.
+              corporate event across Palm Beach County and South Florida.
             </p>
             <div className="actions flex items-center gap-4">
               <Waitlist />
