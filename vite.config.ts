@@ -4,8 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import siteConfiguration from './.figma/make/site.json'
-
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -21,7 +19,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
 react(),
       tailwindcss(),
-      figmaSiteConfiguration(siteConfiguration),
+      figmaSiteConfiguration(loadSiteConfiguration()),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),
@@ -77,6 +75,18 @@ type FigmaSiteConfiguration = {
   accessibility?: {
     addBypassLinks?: boolean
   }
+}
+
+/**
+ * Reads .figma/make/site.json when it exists. Figma Make creates that file in its
+ * own workspace and .gitignore excludes it, so clones and Netlify builds don't have it.
+ */
+function loadSiteConfiguration(): FigmaSiteConfiguration {
+  const file = path.resolve(__dirname, '.figma/make/site.json')
+  if (!fs.existsSync(file)) {
+    return { title: 'Ready Set Golf | Portable Golf Simulator Rentals' }
+  }
+  return JSON.parse(fs.readFileSync(file, 'utf8')) as FigmaSiteConfiguration
 }
 
 /** Applies /.figma/make/site.json to the generated document shell. */
